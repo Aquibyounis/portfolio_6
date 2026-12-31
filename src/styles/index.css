@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@font-face {
+    font-family: "Manrope";
+    src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Playfair Display";
+    src: url("@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2")
+        format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+        format("woff2");
+    font-weight: 100 800;
+    font-display: swap;
+}
+@theme static {
+    --color-canvas: #f5f4ef;
+    --color-ink: #171717;
+    --color-muted: #686862;
+    --color-divider: #d8d7d0;
+    --color-paper: #ffffff;
+    --color-accent: #315be8;
+    --font-sans: "Manrope", sans-serif;
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --text-display: clamp(2.75rem, 1rem + 9vw, 10rem);
+    --text-display--line-height: 1;
+    --text-section: clamp(2rem, 1rem + 4vw, 5rem);
+    --text-section--line-height: 1.08;
+    --text-subheading: clamp(1.375rem, 1rem + 1.5vw, 2.5rem);
+    --text-subheading--line-height: 1.2;
+    --text-body: clamp(1rem, 0.94rem + 0.3vw, 1.25rem);
+    --text-body--line-height: 1.6;
+    --text-caption: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+    --text-caption--line-height: 1.45;
+    --text-label: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
+    --text-label--line-height: 1.5;
+    --spacing-section: clamp(4rem, 2rem + 8vw, 10rem);
+    --container-editorial: 100rem;
+    --ease-power2-out: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-power3-out: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-power4-in-out: cubic-bezier(0.83, 0, 0.17, 1);
+}
+@layer base {
+    :root {
+        --columns: 4;
+        --gutter: 1.25rem;
+        --gap: 1rem;
+        --duration-button: 200ms;
+        --duration-link: 300ms;
+        --duration-section: 800ms;
+        --duration-image: 1200ms;
+        --duration-type: 1200ms;
+        --duration-page: 1000ms;
+        --stagger-text: 60ms;
+    }
+    @media (width >= 48rem) {
+        :root {
+            --columns: 8;
+            --gutter: 2rem;
+            --gap: 1.5rem;
+        }
+    }
+    @media (width >= 64rem) {
+        :root {
+            --columns: 12;
+            --gutter: 4rem;
+            --gap: 2rem;
+        }
+    }
+    html {
+        scroll-behavior: auto;
+    }
+    body {
+        @apply bg-canvas font-sans text-body text-ink;
+        overflow-wrap: anywhere;
+    }
+    h1,
+    h2 {
+        @apply font-display font-medium;
+        letter-spacing: -0.045em;
+    }
+    h1 {
+        @apply text-display;
+    }
+    h2 {
+        @apply text-section;
+    }
+    h3 {
+        @apply text-subheading font-semibold tracking-tight;
+    }
+    small,
+    figcaption {
+        @apply text-caption;
+    }
+    code,
+    kbd,
+    pre {
+        @apply font-mono;
+    }
+    hr {
+        @apply border-divider;
+    }
+    button:enabled {
+        cursor: pointer;
+    }
+    :focus-visible {
+        outline: 3px solid var(--color-accent);
+        outline-offset: 4px;
+    }
+    ::selection {
+        @apply bg-accent text-paper;
+    }
+}
+@layer components {
+    .editorial-container {
+        max-width: var(--container-editorial);
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+    }
+    .editorial-grid {
+        display: grid;
+        grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+        gap: var(--gap);
+    }
+    .editorial-grid > * {
+        min-width: 0;
+    }
+    .technical {
+        @apply font-mono text-label tracking-wider uppercase;
+    }
+    .action {
+        @apply inline-flex min-h-12 items-center justify-center bg-ink px-6 font-semibold text-paper;
+        transition: background-color var(--duration-button) var(--ease-power2-out);
+    }
+    .action:hover {
+        @apply bg-accent;
+    }
+    .text-link {
+        @apply inline-flex min-h-12 items-center underline underline-offset-4;
+        transition: color var(--duration-link) var(--ease-power2-out);
+    }
+    .text-link:hover {
+        @apply text-accent;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
