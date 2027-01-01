@@ -1,0 +1,19 @@
+{
+    "id": "/",
+    "name": "Aquib Younis — Portfolio",
+    "short_name": "Aquib Younis",
+    "description": "Explore Aquib Younis’s interactive engineering portfolio.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#090b10",
+    "theme_color": "#090b10",
+    "icons": [
+        {
+            "src": "/icons/app-icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}
