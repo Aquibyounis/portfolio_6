@@ -165,12 +165,19 @@ export default function Island({ active, reduced, labels = sections, title, page
                 )}
             </button>
             {pages ? (
-                <ul id="pages" inert={!open} aria-hidden={!open}>
+                <ul
+                    id="pages"
+                    style={{ maxHeight: "calc(90dvh - 50px)", overflowY: "auto" }}
+                    inert={!open}
+                    aria-hidden={!open}
+                >
                     {pages.map(({ title, path }) => (
                         <li key={path}>
                             <a
                                 href={path}
-                                aria-current={location.pathname === path ? "page" : undefined}
+                                aria-current={
+                                    location.pathname + location.search === path ? "page" : undefined
+                                }
                                 onClick={close}
                             >
                                 {title}

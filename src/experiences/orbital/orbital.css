@@ -1,0 +1,382 @@
+﻿.orbital {
+    background: #03070b;
+    color: #eef6f8;
+    font-family: Manrope, sans-serif;
+    color-scheme: dark;
+}
+.orbital .port {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: hidden;
+}
+.orbital canvas {
+    cursor: crosshair;
+}
+.orbital .console,
+.orbital [role="status"] {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    bottom: 18px;
+    background: #07111bf5;
+    border: 1px solid #455463;
+    padding: 4px;
+    border-radius: 12px;
+    display: flex;
+    z-index: 3;
+}
+.orbital [role="status"] {
+    top: 45%;
+    bottom: auto;
+    padding: 20px;
+}
+.orbital .console button,
+.orbital dialog button,
+.orbital article a,
+.orbital footer button,
+.logbook article button {
+    display: inline-block;
+    margin: 2px;
+    border-radius: 7px;
+    padding: 12px clamp(7px, 1.5vw, 18px);
+    font:
+        600 clamp(11px, 2.8vw, 14px) Manrope,
+        sans-serif;
+    color: #cceade;
+    background: #152b36;
+    cursor: pointer;
+}
+.orbital :is(button, a):hover {
+    color: white;
+    background: #34525b;
+}
+.orbital :focus-visible {
+    outline: 3px solid #b1ffd9;
+}
+.orbital .visor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(black 46%, transparent 50%, black 54%);
+    transform-origin: center;
+}
+.orbital .port footer {
+    position: absolute;
+    inset: auto 0 0;
+    text-align: center;
+    background: linear-gradient(transparent, #02080f 55%);
+    padding: 14vh 16px 96px;
+    transform: translateY(110%);
+}
+.orbital h1,
+.orbital h2 {
+    font-size: clamp(28px, 5vw, 68px);
+    font-weight: 650;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+    margin: 16px 0;
+}
+.orbital h2 {
+    font-size: clamp(26px, 4vw, 42px);
+}
+.orbital dialog,
+.logbook article {
+    background: #09151f;
+    color: white;
+    max-width: min(94vw, 780px);
+    max-height: 86dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(18px, 4vw, 42px);
+    margin: auto;
+    border: 1px solid #52616c;
+    border-radius: 18px;
+}
+.orbital dialog::backdrop {
+    background: #0009;
+}
+.orbital .dismiss {
+    float: right;
+}
+.orbital p {
+    margin: 14px 0;
+    line-height: 1.65;
+}
+.orbital small {
+    color: #9bcabf;
+    font-family: "JetBrains Mono", monospace;
+}
+.orbital .manifest {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin-block: 18px;
+}
+.orbital .manifest button {
+    text-align: left;
+}
+.orbital .lens {
+    text-align: center;
+    clear: both;
+    background:
+        radial-gradient(#7491ae55, transparent 65%),
+        radial-gradient(#fff9 1px, transparent 1px) 0 0/43px 57px,
+        #03070b;
+    padding: 20px;
+    border-radius: 22%;
+}
+.orbital .lens img {
+    height: min(34vh, 320px);
+    object-fit: contain;
+}
+.orbital .lens a {
+    background: none;
+}
+.logbook {
+    padding: 70px 4vw;
+}
+.logbook article {
+    max-height: none;
+    margin: 20px auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .orbital .lens img {
+        animation: floatCertificate 5s ease-in-out infinite alternate;
+    }
+}
+@keyframes floatCertificate {
+    from {
+        transform: translateY(-6px) rotate(-1deg);
+    }
+    to {
+        transform: translateY(6px) rotate(1deg);
+    }
+}
+.orbital .port {
+    touch-action: none;
+    user-select: none;
+}
+.orbital canvas {
+    cursor: grab;
+}
+.orbital canvas:active {
+    cursor: grabbing;
+}
+.thrust,
+.altitude,
+.telemetry {
+    position: absolute;
+    color: #eaf6ff;
+    z-index: 3;
+    font:
+        500 11px "JetBrains Mono",
+        monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+.telemetry {
+    top: 20px;
+    left: 18px;
+    background: #08121ed9;
+    border: 1px solid #aac4d966;
+    border-radius: 9px;
+    max-width: calc(100% - 108px);
+    padding: 11px 15px;
+}
+.thrust {
+    bottom: 24px;
+    text-align: center;
+    text-shadow: 0 1px 3px #000;
+}
+.thrust.stick {
+    left: 4vw;
+}
+.thrust.aim {
+    right: 4vw;
+}
+.thrust button,
+.altitude button {
+    touch-action: none;
+    display: grid;
+    place-items: center;
+    color: white;
+    border: 1px solid #e3f3ff99;
+    background: #0516299e;
+    border-radius: 50%;
+    box-shadow:
+        inset 0 0 0 6px #0414232e,
+        0 0 16px #0002;
+}
+.thrust button {
+    width: clamp(90px, 11vw, 132px);
+    aspect-ratio: 1;
+    cursor: move;
+    margin-bottom: 6px;
+}
+.thrust i {
+    width: 43%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 20%, #d0e2eb, #8497a9 57%, #43566b);
+    border: 1px solid #f6f9ffab;
+    box-shadow: 0 4px 9px #0007;
+    pointer-events: none;
+}
+.altitude {
+    display: grid;
+    gap: 8px;
+    left: 4vw;
+    bottom: 200px;
+}
+.altitude button {
+    font-size: 22px;
+    width: 46px;
+    height: 46px;
+}
+.orbital dialog h3 {
+    margin-top: 22px;
+    color: #9fc6e0;
+    text-transform: uppercase;
+    font:
+        500 13px "JetBrains Mono",
+        monospace;
+}
+.orbital .console button {
+    min-height: 42px;
+}
+@media (max-width: 680px) {
+    .thrust {
+        bottom: 94px;
+    }
+    .altitude {
+        bottom: 224px;
+    }
+    .orbital .console {
+        bottom: 18px;
+    }
+    .orbital footer {
+        z-index: 4;
+    }
+}
+@media (max-height: 480px) {
+    .thrust {
+        bottom: 6px;
+    }
+    .altitude {
+        bottom: 130px;
+        grid-template-columns: 1fr 1fr;
+    }
+    .orbital .console {
+        bottom: 9px;
+    }
+}
+.station-tools {
+    position: fixed;
+    top: 18px;
+    right: clamp(12px, 4vw, 60px);
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border: 1px solid #87aaba80;
+    background: #071423ed;
+    border-radius: 28px;
+    box-shadow: 0 3px 15px #0207133d;
+}
+.station-tools :is(button, a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 23px;
+    color: #f2fbff;
+    font:
+        600 14px Manrope,
+        sans-serif;
+    cursor: pointer;
+}
+.station-tools button {
+    background: #1c3344;
+}
+.orbital .telemetry {
+    max-width: calc(100% - 190px);
+}
+.orbital .manifest button {
+    min-height: 44px;
+}
+.logbook section {
+    scroll-margin-top: 82px;
+}
+@media (max-width: 540px) {
+    .orbital .telemetry {
+        font-size: 9px;
+        padding: 9px 10px;
+        left: 10px;
+        max-width: calc(100% - 166px);
+    }
+    .station-tools {
+        right: 9px;
+        gap: 0;
+    }
+}
+.orbital .station-plan {
+    position: relative;
+    margin: 1rem auto 1.4rem;
+    width: min(82vw, 540px);
+    aspect-ratio: 1.52;
+    border: 1px solid #526a7b;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #071a2a, #0a111b);
+    overflow: hidden;
+}
+.station-plan svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.station-plan .deck {
+    fill: none;
+    stroke: #57c4e7;
+    stroke-width: 2;
+}
+.station-plan .connector {
+    fill: none;
+    stroke: #79a9c3;
+    stroke-width: 1.35;
+    stroke-dasharray: 5 3;
+}
+.station-plan .map-label {
+    fill: #aac6d6;
+    font:
+        9px "JetBrains Mono",
+        monospace;
+}
+.station-plan .destination circle {
+    fill: #071625;
+    stroke: #5dd3ee;
+    stroke-width: 1.6;
+}
+.station-plan .destination:hover circle,
+.station-plan .destination:focus circle {
+    fill: #68d8ec;
+    stroke: #fff;
+    stroke-width: 2.5;
+}
+.station-plan .destination:hover .map-label,
+.station-plan .destination:focus .map-label {
+    fill: #fff;
+}
+.station-plan .destination {
+    cursor: pointer;
+}
+.station-plan .you {
+    fill: #f3ab53;
+    stroke: #fff;
+    stroke-width: 1;
+}

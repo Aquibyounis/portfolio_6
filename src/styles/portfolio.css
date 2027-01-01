@@ -209,6 +209,12 @@
     position: relative;
     margin-top: 1rem;
     color: #545454;
+    z-index: 2;
+}
+@media (min-width: 768px) and (max-height: 720px) {
+    .home .figure .caption {
+        margin-top: 0.25rem;
+    }
 }
 .caption b {
     margin: 0 0.5rem;
@@ -1387,4 +1393,22 @@ footer {
 .journal article,
 .journal article > div {
     min-width: 0;
+}
+.vortex {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    scale: none;
+    transform: scale(0.001);
+    width: 160vmax;
+    aspect-ratio: 1;
+    z-index: 5;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #010509 23%, #030817f5 31%, transparent 58%),
+        repeating-conic-gradient(#1a2135 0deg, #7282ac 2deg, #080815 5deg);
 }

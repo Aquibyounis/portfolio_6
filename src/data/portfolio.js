@@ -205,3 +205,8 @@ export const fieldNotes = {
         "Python Guru, Supervity and Vignan's recognized my participation in the 2026 AI Hackathon.",
     ],
 };
+export const education = [
+    ["B.Tech in Computer Science", "Vellore Institute of Technology, Amaravati", "8.8 / 10 CGPA"],
+    ["Intermediate", "Sri Chaitanya Boys Junior College", "90.3%"],
+    ["High school", "Sri Chaitanya High Schools", "10 CGPA"],
+];

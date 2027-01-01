@@ -1,4 +1,4 @@
-import Island from "./Island";
+﻿import Island from "./Island";
 import { collections } from "../data/portfolio";
 import { useReducedMotion } from "motion/react";
 const pages = [{ title: "Home", path: "/" }, ...collections];

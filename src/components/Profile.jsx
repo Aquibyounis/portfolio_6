@@ -4,13 +4,9 @@ import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, Plus } from "lucide-react";
-import { skills, experience, companyUrl } from "../data/portfolio";
+import { education, skills, experience, companyUrl } from "../data/portfolio";
 import { rearrange } from "../hooks/usePortfolio";
-const education = [
-    ["B.Tech in Computer Science", "Vellore Institute of Technology, Amaravati", "8.8 / 10 CGPA"],
-    ["Intermediate", "Sri Chaitanya Boys Junior College", "90.3%"],
-    ["High school", "Sri Chaitanya High Schools", "10 CGPA"],
-];
+
 export function About({ reduced }) {
     const [showSkills, setShowSkills] = useState(false);
     const list = useRef(null);
