@@ -1,0 +1,184 @@
+.collection[data-unit="credential"] {
+    padding: 0;
+}
+.credential-gallery {
+    min-height: max(660px, 100svh);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(86px, 11vh, 126px) 0 24px;
+    text-align: center;
+    overflow: clip;
+    color: #171817;
+}
+.credential-gallery h1 {
+    font-size: clamp(2.9rem, min(8vw, 8.6vh), 7.5rem);
+    font-weight: 600;
+    letter-spacing: -0.078em;
+    line-height: 1.12;
+}
+.credential-gallery .meta {
+    font-size: clamp(0.6rem, 0.82vw, 0.76rem);
+    letter-spacing: 0.11em;
+}
+.gallery-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(260px, 42vh, 660px);
+    perspective: 1500px;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+}
+.gallery-stage article {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(74vw, 67vh);
+    will-change: transform;
+}
+.gallery-stage button {
+    width: 100%;
+    cursor: grab;
+    display: grid;
+    place-items: center;
+}
+.gallery-stage:active,
+.gallery-stage button:active {
+    cursor: grabbing;
+}
+.gallery-stage img {
+    width: 100%;
+    height: clamp(220px, 37vh, 610px);
+    object-fit: contain;
+    filter: drop-shadow(0 15px 17px #1c1c301f);
+    pointer-events: none;
+}
+.gallery-caption {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    gap: 12px;
+    width: 90%;
+    z-index: 1;
+}
+.gallery-label {
+    grid-row: 1;
+    min-height: 5.1rem;
+}
+.gallery-label h2 {
+    font-size: clamp(1.35rem, 2.35vw, 2.6rem);
+    font-weight: 650;
+    letter-spacing: -0.05em;
+    line-height: 1.2;
+    margin: 6px 0;
+}
+.gallery-label p:last-child {
+    font-size: 0.81rem;
+    color: #50545d;
+}
+.gallery-nav,
+.gallery-expand,
+.gallery-index {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.gallery-nav button,
+.credential-gallery dialog button {
+    display: grid;
+    place-items: center;
+    border: 1px solid #aaa;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+}
+.gallery-nav button:hover,
+.credential-gallery dialog button:hover {
+    background: #191919;
+    color: white;
+}
+.gallery-expand {
+    font-weight: 600;
+    font-size: 0.87rem;
+    gap: 8px;
+    padding: 0.35rem 0.8rem;
+    border-bottom: 1px solid;
+}
+.gallery-index {
+    gap: 4px;
+    margin: 12px 0;
+}
+.gallery-index button {
+    width: clamp(32px, 8vw, 58px);
+    height: 40px;
+    padding: 4px;
+    opacity: 0.52;
+}
+.gallery-index img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+}
+.gallery-index button[aria-current],
+.gallery-index button:hover {
+    opacity: 1;
+    border-bottom: 2px solid var(--color-accent);
+}
+.gallery-hint {
+    color: #565b62;
+}
+.credential-gallery dialog {
+    margin: auto;
+    max-width: 96vw;
+    max-height: 96dvh;
+    background: transparent;
+    overflow: auto;
+}
+.credential-gallery dialog::backdrop {
+    background: #12151bf2;
+}
+.credential-gallery dialog img {
+    max-height: 83dvh;
+    max-width: 94vw;
+    object-fit: contain;
+}
+.credential-gallery dialog button {
+    background: white;
+    margin: 0 0 10px auto;
+}
+@media (min-width: 700px) {
+    .gallery-stage article {
+        width: min(40vw, 65vh);
+    }
+    .gallery-caption {
+        grid-template-columns: 1fr 2.4fr 1fr;
+        width: min(90%, 1200px);
+    }
+    .gallery-label {
+        grid-column: 2;
+    }
+    .gallery-nav {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .gallery-expand {
+        grid-column: 3;
+        grid-row: 1;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .gallery-label {
+        animation: gallery-in 0.4s ease-out both;
+    }
+    .gallery-index button {
+        transition: opacity 0.3s;
+    }
+    @keyframes gallery-in {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+    }
+}

@@ -1,193 +1,208 @@
-﻿import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
+﻿import { useRef, useState, useEffect } from "react";
 import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
 import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { motion, useMotionValue, useSpring } from "motion/react";
-import { ChevronDown } from "lucide-react";
-import { toggleSound } from "../scene/bleach/sound";
-import { chapters } from "../data/portfolio";
-import { worlds, update, useWorld } from "../scene/store";
-
-gsap.registerPlugin(MorphSVGPlugin);
-function Choice({ name, index, select }) {
-    const { active, reduced } = useWorld();
+import {
+    Menu,
+    X,
+    Code,
+    Plus,
+    House,
+    UserRound,
+    Route,
+    Layers,
+    FlaskConical,
+    ArrowUpRight,
+} from "lucide-react";
+import { sections } from "../data/portfolio";
+gsap.registerPlugin(MorphSVGPlugin, useGSAP);
+const icons = [House, UserRound, Route, Code, Layers, FlaskConical, ArrowUpRight];
+function Option({ i, active, close, reduced, label, href, collection }) {
     const x = useMotionValue(0),
         y = useMotionValue(0);
-    const sx = useSpring(x, { stiffness: 260, damping: 18 }),
-        sy = useSpring(y, { stiffness: 260, damping: 18 });
+    const sx = useSpring(x, { stiffness: 350, damping: 23 }),
+        sy = useSpring(y, { stiffness: 350, damping: 23 });
+    const Icon = collection ? Layers : icons[i];
     return (
-        <div className="choice">
-            <motion.button
-                type="button"
-                data-world={index}
-                aria-pressed={active === name}
-                onClick={() => select(name)}
+        <li>
+            <motion.a
+                href={href}
+                aria-current={active ? "location" : undefined}
+                onClick={close}
                 style={reduced ? {} : { x: sx, y: sy }}
-                onPointerMove={(event) => {
-                    if (reduced || event.pointerType !== "mouse") return;
-                    const rect = event.currentTarget.getBoundingClientRect();
-                    x.set((event.clientX - rect.left - rect.width / 2) * 0.11);
-                    y.set((event.clientY - rect.top - rect.height / 2) * 0.1);
+                whileTap={reduced ? {} : { scale: 0.96 }}
+                onPointerMove={(e) => {
+                    if (reduced || e.pointerType !== "mouse") return;
+                    const r = e.currentTarget.getBoundingClientRect();
+                    x.set((e.clientX - r.left - r.width / 2) * 0.08);
+                    y.set((e.clientY - r.top - r.height / 2) * 0.18);
                 }}
                 onPointerLeave={() => {
                     x.set(0);
                     y.set(0);
                 }}
-                whileTap={reduced ? {} : { scale: 0.94 }}
             >
-                <span className="emblem" aria-hidden="true">
-                    {["//", "~", "+"][index]}
-                </span>
-                <strong>{name}</strong>
-                <small>{index ? "Future preview" : "Scene 01-09"}</small>
-                {active === name && <motion.i layoutId={reduced ? undefined : "current"} />}
-            </motion.button>
-        </div>
+                <Icon size={16} />
+                {label}
+                {active && <motion.i layoutId={reduced ? undefined : "here"} />}
+            </motion.a>
+        </li>
     );
 }
-export default function Island() {
-    const { active, open, reduced, chapter, audio } = useWorld();
-    const scope = useRef(null),
-        trigger = useRef(null),
-        timeline = useRef(null);
-    function close() {
-        update({ open: false });
-        trigger.current.focus({ preventScroll: true });
-    }
+export default function Island({ active, reduced, labels = sections, title, pages }) {
+    const [open, setOpen] = useState(false);
+    const nav = useRef(null),
+        button = useRef(null),
+        animation = useRef(null);
     useGSAP(
         () => {
-            const el = scope.current;
-            const tl = gsap.timeline({
-                paused: true,
-                onComplete: () => update({ transitioning: false }),
-                onReverseComplete: () => update({ transitioning: false }),
-            });
-            tl.to(el, { width: 490, height: 412, borderRadius: 38, duration: 0.52, ease: "back.out(1.18)" })
+            const tl = gsap.timeline({ paused: true });
+            tl.to(nav.current, {
+                width: pages ? 268 : 336,
+                height: pages ? 66 + 53 * pages.length : 66 + 58 * Math.ceil(labels.length / 2),
+                duration: 0.48,
+                ease: "power3.inOut",
+            })
                 .to(
-                    ".liquid",
+                    "path.liquid",
                     {
                         morphSVG:
-                            "M100 0 H400 Q500 0 500 53 C500 154 335 143 250 194 C165 143 0 154 0 53 Q0 0 100 0 Z",
-                        duration: 0.19,
-                        ease: "power2.in",
+                            "M48 0H288Q336 0 336 60C336 235 195 170 168 239C122 188 0 234 0 60Q0 0 48 0Z",
+                        duration: 0.21,
                     },
                     0,
                 )
                 .to(
-                    ".liquid",
+                    "path.liquid",
                     {
-                        morphSVG:
-                            "M45 0 H455 Q500 0 500 42 C500 210 500 210 250 210 C0 210 0 210 0 42 Q0 0 45 0 Z",
-                        duration: 0.32,
-                        ease: "power3.out",
+                        morphSVG: "M29 0H307Q336 0 336 29V213Q336 242 307 242H29Q0 242 0 213V29Q0 0 29 0Z",
+                        duration: 0.27,
                     },
-                    0.19,
+                    0.21,
                 )
+                .to(pages ? "button svg" : ".toggle-icon", { rotate: pages ? 180 : 45, duration: 0.26 }, 0)
                 .fromTo(
-                    ".choice",
-                    { opacity: 0, y: -18, scale: 0.78 },
-                    { opacity: 1, y: 0, scale: 1, duration: 0.34, stagger: 0.06, ease: "back.out(1.5)" },
-                    0.15,
+                    "li",
+                    { y: -7, opacity: 0 },
+                    { y: 0, opacity: 1, stagger: 0.027, duration: 0.22 },
+                    0.21,
                 );
-            timeline.current = tl;
-            function outside(e) {
-                if (!el.contains(e.target)) update({ open: false });
-            }
-            document.addEventListener("pointerdown", outside);
-            return () => document.removeEventListener("pointerdown", outside);
+            tl.fromTo("ul", { pointerEvents: "none" }, { pointerEvents: "auto", duration: 0.01 }, 0.48);
+            animation.current = tl;
         },
-        { scope },
+        { scope: nav },
     );
     useGSAP(
         () => {
-            const tl = timeline.current;
-            if (reduced) {
-                tl.progress(open ? 1 : 0).pause();
-                update({ transitioning: false });
-            } else if (open) {
-                update({ transitioning: true });
-                tl.timeScale(1).play();
-            } else if (tl.progress() > 0) {
-                update({ transitioning: true });
-                tl.timeScale(1.45).reverse();
-            }
-            if (open) scope.current.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+            const tl = animation.current;
+            if (reduced) tl.progress(open ? 1 : 0).pause();
+            else if (open) tl.timeScale(1).play();
+            else tl.timeScale(1.45).reverse();
         },
-        { scope, dependencies: [open, reduced] },
+        { scope: nav, dependencies: [open, reduced] },
     );
+    useEffect(() => {
+        if (!open) return;
+        function outside(e) {
+            if (!nav.current.contains(e.target)) setOpen(false);
+        }
+        document.addEventListener("pointerdown", outside);
+        return () => document.removeEventListener("pointerdown", outside);
+    }, [open]);
+    function close() {
+        setOpen(false);
+        button.current.focus({ preventScroll: true });
+    }
     return (
         <nav
-            className="island"
-            ref={scope}
-            aria-label="Universe"
+            ref={nav}
+            className={pages ? "island page-menu" : "island"}
+            role={pages ? "group" : undefined}
+            aria-label={pages ? "Pages" : "Sections"}
             onKeyDown={(e) => {
                 if (e.key === "Escape") close();
             }}
             onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget)) update({ open: false });
+                if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
             }}
         >
-            <svg className="island-fluid" aria-hidden="true" viewBox="0 0 500 210" preserveAspectRatio="none">
+            <svg
+                className="absolute inset-0 -z-10 size-full"
+                aria-hidden="true"
+                viewBox="0 0 336 242"
+                preserveAspectRatio="none"
+            >
                 <path
                     className="liquid"
-                    d="M65 0 H435 Q500 0 500 105 C500 210 500 210 250 210 C0 210 0 210 0 105 Q0 0 65 0 Z"
+                    fill="#0a0a0a"
+                    d="M48 0H288Q336 0 336 121Q336 242 288 242H48Q0 242 0 121Q0 0 48 0Z"
                 />
             </svg>
             <button
-                className="switch"
-                ref={trigger}
+                ref={button}
+                className="flex h-12 w-full items-center justify-between gap-4 px-5"
                 aria-expanded={open}
-                aria-controls="choices"
-                onClick={() => update({ open: !open })}
+                aria-label={pages ? "Page menu" : undefined}
+                aria-controls={pages ? "pages" : "sections"}
+                onClick={() => setOpen(!open)}
             >
-                <b>
-                    AY<span>.</span>
-                </b>
-                <span className="technical">
-                    {active} · 0{chapter + 1}
-                </span>
-                <ChevronDown aria-hidden="true" size={18} />
+                {pages ? (
+                    open ? (
+                        <X size={20} />
+                    ) : (
+                        <Menu size={20} />
+                    )
+                ) : (
+                    <>
+                        <b className="tracking-[-.06em]">AY.</b>
+                        <span className="flex items-center gap-2 text-[13px] font-semibold">
+                            <i className="signal" />
+                            {title || sections[active]}
+                        </span>
+                        <Plus size={17} className="toggle-icon" />
+                    </>
+                )}
             </button>
-            <div id="choices" inert={!open} aria-hidden={!open}>
-                {worlds.map((name, index) => (
-                    <Choice
-                        key={name}
-                        name={name}
-                        index={index}
-                        select={(value) => {
-                            update({ active: value });
-                            close();
-                        }}
-                    />
-                ))}
-                <div className="jump">
-                    {chapters.map((name, i) => (
-                        <a
-                            key={name}
-                            href={"#scene-" + i}
-                            aria-current={chapter === i ? "step" : undefined}
-                            onClick={close}
-                        >
-                            {name}
-                        </a>
+            {pages ? (
+                <ul id="pages" inert={!open} aria-hidden={!open}>
+                    {pages.map(({ title, path }) => (
+                        <li key={path}>
+                            <a
+                                href={path}
+                                aria-current={location.pathname === path ? "page" : undefined}
+                                onClick={close}
+                            >
+                                {title}
+                                <ArrowUpRight size={16} />
+                            </a>
+                        </li>
                     ))}
-                    <button
-                        onClick={() => {
-                            update({ reduced: true });
-                            close();
-                            document.getElementById("scene-1").focus();
-                        }}
+                </ul>
+            ) : (
+                <>
+                    <ul
+                        id="sections"
+                        className="grid grid-cols-2 gap-1 px-3 pt-2"
+                        inert={!open}
+                        aria-hidden={!open}
                     >
-                        Skip cinema
-                    </button>
-                    <button aria-pressed={audio} onClick={() => toggleSound()}>
-                        Sound {audio ? "on" : "off"}
-                    </button>
-                    <button aria-pressed={reduced} onClick={() => update({ reduced: !reduced })}>
-                        Reduce motion {reduced ? "✓" : ""}
-                    </button>
-                </div>
-            </div>
+                        {labels.map((label, i) => (
+                            <Option
+                                label={label}
+                                collection={title}
+                                href={title ? "#entry-" + i : "#" + label.toLowerCase()}
+                                key={label}
+                                i={i}
+                                active={i === active}
+                                reduced={reduced}
+                                close={close}
+                            />
+                        ))}
+                    </ul>
+                    <div className="readout" />
+                </>
+            )}
         </nav>
     );
 }

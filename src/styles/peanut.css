@@ -1,0 +1,177 @@
+.peanut {
+    position: fixed;
+    inset: auto 1rem 1rem auto;
+    width: min(440px, calc(100% - 2rem));
+    height: min(650px, calc(100dvh - 2rem));
+    max-height: none;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #dadde6;
+    border-radius: 24px;
+    background: white;
+    color: #151821;
+    box-shadow: 0 24px 80px #10162430;
+    font-family: var(--font-sans);
+}
+.peanut::backdrop {
+    background: #12182938;
+}
+.chat-body {
+    display: grid;
+    height: 100%;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+}
+.peanut header,
+.peanut form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.peanut header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #eee;
+}
+.peanut header strong {
+    font-size: 1.35rem;
+    letter-spacing: -0.04em;
+}
+.peanut header p,
+.peanut small {
+    font-size: 0.76rem;
+    color: #50596d;
+}
+.peanut button {
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    min-width: 40px;
+    min-height: 40px;
+    vertical-align: middle;
+}
+.peanut button:hover,
+.peanut button[aria-pressed="true"] {
+    background: #e5ecff;
+}
+.chat-log {
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 20px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.chat-log h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.045em;
+    margin: 1rem 0;
+}
+.prompts {
+    display: grid;
+    justify-items: start;
+    gap: 9px;
+    margin-top: 1.6rem;
+}
+.prompts button {
+    border-radius: 18px;
+    border: 1px solid #ced6e8;
+    padding: 7px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+.visitor {
+    background: #183fc9;
+    color: white;
+    border-radius: 18px 18px 3px 18px;
+    padding: 10px 14px;
+    margin: 15px 0 15px auto;
+    width: fit-content;
+    max-width: 90%;
+}
+.turn a {
+    font-weight: 700;
+    color: #163dbd;
+    text-decoration: underline;
+    margin-right: 6px;
+}
+.reply {
+    overflow-x: auto;
+    margin: 0.6rem 0;
+}
+.reply :is(h1, h2, h3, h4) {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin: 0.7rem 0;
+}
+.reply :is(p, ul, ol, pre, table) {
+    margin-bottom: 0.65rem;
+}
+.reply ul,
+.reply ol {
+    padding-left: 1.3rem;
+    list-style: disc;
+}
+.reply ol {
+    list-style: decimal;
+}
+.reply pre,
+.reply code {
+    background: #f2f4fa;
+    padding: 3px;
+    border-radius: 5px;
+}
+.reply pre {
+    padding: 10px;
+    overflow-x: auto;
+}
+.reply table {
+    width: 100%;
+    text-align: left;
+    font-size: 0.84rem;
+}
+.reply :is(th, td) {
+    border-bottom: 1px solid #ddd;
+    padding: 6px;
+}
+.peanut footer {
+    padding: 12px 16px 16px;
+}
+.peanut form {
+    border: 1px solid #c8cdd9;
+    border-radius: 26px;
+    padding: 5px 5px 5px 14px;
+    margin-bottom: 6px;
+}
+.peanut input {
+    min-width: 0;
+    flex: 1;
+    font-size: 16px;
+}
+.peanut form button:last-child {
+    background: #111;
+    color: white;
+}
+.peanut form button:disabled {
+    opacity: 0.45;
+}
+.peanut footer small {
+    display: block;
+    text-align: center;
+}
+
+.peanut input:focus {
+    outline: none;
+}
+.peanut form:focus-within {
+    border-color: #63708a;
+    box-shadow: 0 0 0 1px #63708a;
+}
+.peanut button:focus-visible,
+.peanut-launch button:focus-visible {
+    outline: 2px solid #586275;
+    outline-offset: 2px;
+}

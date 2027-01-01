@@ -8,7 +8,7 @@ test("editorial grid, fonts, native scroll and keyboard interaction", async ({ p
     const button = page.getByRole("button", { name: "Toggle guides" });
     await expect(button).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
-    for (const name of ["Playfair Display", "Manrope", "JetBrains Mono"]) {
+    for (const name of ["Manrope", "JetBrains Mono"]) {
         expect(
             await page.evaluate(
                 (font) =>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-const colors = ["canvas", "ink", "muted", "divider", "paper", "accent"];
+const colors = ["canvas", "ink", "muted", "divider", "surface", "accent"];
 function Plate({ title, children }) {
     return (
         <section className="editorial-grid mt-section border-t border-divider pt-5">

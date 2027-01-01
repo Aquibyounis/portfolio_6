@@ -48,3 +48,7 @@ The [contact sheet](film/overview.jpg) contains all nine chapter starts at deskt
 The production preview was sampled in headless Chromium at 1366 by 800. tools/profile.js advances by one sixth of a chapter per animation callback across 48 intervals. Median 66.7 ms, mean 71.5 ms, 95th percentile 149.9 ms. At rest, callbacks averaged 16.7 ms across 24 intervals. Unchanged poses can skip rendering. The final buffer was 887 by 520. Resource Timing recorded 4,036,342 bytes transferred and the browser estimated 16.3 MiB of JS heap. This does not measure GPU memory, shader timings or physical laptop or phone performance. The active sample was slow. Vite flagged the roughly 531 kB entry and 968 kB deferred stage before gzip.
 
 The automated checks cover desktop and reduced-motion mobile, chapter seeking, a synthetic bone track, the cut at 5.16, keyboard control, context loss, audio opt-in and skipping. The animated intermediate test is intentionally skipped under reduced motion.
+
+Skill logos in src/assets/logos come from Iconify Logos (SVG Logos by Gil Barbara). Brand marks belong to their respective owners. Owner screenshots are references only. Add individual files using the guides in src/assets/certificates, src/assets/hackathons and src/assets/research.
+
+The owner supplied seven certificate and badge images, the Supervity participation certificate, the Amity presentation certificate and the eight-page Campus RAG paper. The PDF.js worker and all media are bundled locally. Only the research view loads the PDF reader.

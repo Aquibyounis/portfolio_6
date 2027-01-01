@@ -11,13 +11,17 @@ try {
     await page.goto(process.argv[2] || "http://localhost:5173/");
     await page.waitForTimeout(1800);
     await page.evaluate(async () => {
-        for (const section of [...document.querySelectorAll("section")].slice(1)) {
+        for (const section of [...document.querySelectorAll("section,footer")].slice(1)) {
+            const end = Math.min(
+                section.getBoundingClientRect().top + scrollY,
+                document.documentElement.scrollHeight - innerHeight,
+            );
             const start = scrollY,
                 t = performance.now();
             await new Promise((resolve) => {
                 function step(now) {
                     const progress = Math.min(1, (now - t) / 2100);
-                    scrollTo(0, start + (section.offsetTop - start) * progress);
+                    scrollTo(0, start + (end - start) * progress);
                     if (progress < 1) requestAnimationFrame(step);
                     else resolve();
                 }
@@ -27,7 +31,7 @@ try {
         }
     });
     await context.close();
-    await video.saveAs("docs/film/scroll.webm");
+    await video.saveAs("docs/review/scroll.webm");
 } finally {
     await browser.close();
 }
